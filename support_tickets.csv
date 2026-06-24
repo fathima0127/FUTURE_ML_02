@@ -1,0 +1,111 @@
+text,category,priority
+"My server keeps crashing every 2 hours, getting 500 errors",Technical,High
+"Database connection timeout, application is unresponsive",Technical,High
+API returning 404 errors for all endpoints since morning,Technical,Medium
+"Cannot deploy code, CI/CD pipeline failing at build stage",Technical,Medium
+"Memory leak in production, CPU usage at 100%",Technical,Medium
+"SSL certificate expired, website showing security warning",Technical,High
+"Docker containers restarting in loop, logs show OOM errors",Technical,Medium
+Git merge conflict broke the main branch,Technical,Medium
+"Redis cache not responding, sessions are lost",Technical,Medium
+Kubernetes pod stuck in Pending state for 6 hours,Technical,Medium
+VPN connection drops every 15 minutes,Technical,Medium
+Load balancer not distributing traffic evenly,Technical,Medium
+"Elasticsearch cluster yellow status, search is slow",Technical,Medium
+Jenkins build failing with Maven dependency errors,Technical,Medium
+PostgreSQL replication lag exceeding 10 minutes,Technical,Medium
+Application throwing NullPointerException in payment module,Technical,Medium
+"CDN not caching static assets, page load very slow",Technical,Medium
+Webhook not triggering on new orders,Technical,Medium
+GraphQL query returning incomplete data sets,Technical,Medium
+"S3 bucket permissions changed, cannot upload files",Technical,Medium
+Charged twice for the same subscription this month,Billing,Medium
+"Invoice shows incorrect amount, should be $99 not $199",Billing,Medium
+Payment failed but money deducted from account,Billing,Medium
+Need to update credit card for auto-renewal,Billing,Medium
+Refund not processed after cancellation 2 weeks ago,Billing,Medium
+Subscription downgraded but still charged premium price,Billing,Medium
+Tax calculation wrong on invoice for EU customer,Billing,Medium
+Cannot download PDF invoice from billing portal,Billing,Medium
+Annual plan discount not applied at checkout,Billing,Medium
+Bank transfer payment not reflecting in account,Billing,Medium
+Billing cycle changed without notification,Billing,Medium
+Extra charges for API calls not in our plan,Billing,Medium
+Need VAT invoice for accounting purposes,Billing,Medium
+Payment gateway timeout during checkout,Billing,Medium
+Auto-renewal disabled but still got charged,Billing,Medium
+Pro-rated refund calculation seems incorrect,Billing,Medium
+"Cannot add new payment method, getting error",Billing,Medium
+Invoice sent to wrong email address,Billing,Medium
+Need to change billing currency to EUR,Billing,Medium
+Enterprise discount code not working at checkout,Billing,Medium
+"Forgot password, reset email not arriving",Account,Low
+Account locked after 3 failed login attempts,Account,High
+"Cannot change profile picture, upload fails",Account,Low
+Two-factor authentication not working with new phone,Account,Medium
+Need to transfer account ownership to colleague,Account,Low
+Account suspended without any notification,Account,Medium
+Cannot update email address in settings,Account,Low
+Team member cannot access shared workspace,Account,Medium
+SSO login redirecting to wrong domain,Account,Low
+Account created twice with same email,Account,Low
+Permission denied when accessing admin panel,Account,Low
+Need to close account and delete all data,Account,Low
+Profile information not saving after update,Account,Low
+Cannot invite new team members to project,Account,Low
+Account downgrade not reflecting immediately,Account,Medium
+Login with Google OAuth throwing error,Account,Medium
+Session expires every 5 minutes automatically,Account,Low
+Cannot merge two accounts into one,Account,Low
+Role change not updating access permissions,Account,Low
+Account verification email link expired,Account,Low
+Need dark mode option for dashboard,Feature Request,Low
+Would like CSV export for all reports,Feature Request,Low
+Requesting webhook support for Slack integration,Feature Request,Low
+Need bulk upload feature for user management,Feature Request,Low
+Would like custom fields in ticket forms,Feature Request,Low
+Requesting mobile app for iOS devices,Feature Request,Low
+Need API rate limit increase for enterprise,Feature Request,Low
+Would like automated backup scheduling,Feature Request,Low
+Requesting multi-language support for Spanish,Feature Request,Low
+Need audit log for all admin actions,Feature Request,Low
+Would like custom dashboard widgets,Feature Request,Low
+Requesting SAML 2.0 authentication support,Feature Request,Low
+Need integration with Salesforce CRM,Feature Request,Low
+Would like keyboard shortcuts for common actions,Feature Request,Low
+Requesting data retention policy settings,Feature Request,Low
+Need IP whitelisting for API access,Feature Request,Low
+Would like custom email templates,Feature Request,Low
+Requesting role-based access control,Feature Request,Low
+Need real-time collaboration features,Feature Request,Low
+Would like AI-powered search suggestions,Feature Request,Low
+What are the system requirements for installation,General Inquiry,Low
+How do I upgrade from Basic to Pro plan,General Inquiry,Low
+Where can I find API documentation,General Inquiry,Low
+What is the uptime guarantee for enterprise,General Inquiry,Low
+How to configure notifications for team,General Inquiry,Low
+What compliance certifications do you have,General Inquiry,Low
+How does data migration work from competitors,General Inquiry,Low
+Where are your data centers located,General Inquiry,Low
+What is the roadmap for Q3 2024,General Inquiry,Low
+How to contact sales for custom pricing,General Inquiry,Low
+What training resources are available,General Inquiry,Low
+How to set up monitoring alerts,General Inquiry,Low
+What backup frequency is included,General Inquiry,Low
+How to generate compliance reports,General Inquiry,Low
+What is the cancellation policy,General Inquiry,Low
+How to enable audit logging,General Inquiry,Low
+What browsers are officially supported,General Inquiry,Low
+How to request SOC2 audit report,General Inquiry,Low
+What is the data retention period,General Inquiry,Low
+How to configure custom domains,General Inquiry,Low
+"URGENT: Production system down, losing revenue",Technical,High
+Security vulnerability found in authentication module,Technical,High
+Payment gateway integration failing for all customers,Billing,High
+"All user data deleted accidentally, need recovery",Technical,High
+"Login page broken, users cannot access accounts",Account,High
+"Report export taking 30 minutes, very slow",Technical,Medium
+Invoice email formatting looks wrong on mobile,Billing,Low
+Would be nice to have emoji support in comments,Feature Request,Low
+What time zone does the reporting use,General Inquiry,Low
+How to change my display name in the app,Account,Low

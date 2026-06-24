@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Ticket Classifier</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-ticket-alt"></i>
+                <span>TicketAI</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="classify">
+                    <i class="fas fa-magic"></i>
+                    <span>Classify</span>
+                </a>
+                <a href="#" class="nav-item" data-page="tickets">
+                    <i class="fas fa-list"></i>
+                    <span>All Tickets</span>
+                    <span class="badge" id="ticketCount">0</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot online"></span>
+                    <span>API Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1>Support Ticket Classification</h1>
+                <p>AI-powered ticket categorization and priority assignment</p>
+            </header>
+
+            <!-- Classify Page -->
+            <section class="page active" id="classifyPage">
+                <div class="classify-container">
+                    <div class="input-card">
+                        <div class="card-header">
+                            <i class="fas fa-edit"></i>
+                            <h2>New Ticket</h2>
+                        </div>
+                        <div class="form-group">
+                            <label>Customer ID (Optional)</label>
+                            <input type="text" id="customerId" placeholder="e.g., CUST-12345">
+                        </div>
+                        <div class="form-group">
+                            <label>Customer Email (Optional)</label>
+                            <input type="email" id="customerEmail" placeholder="customer@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Ticket Description <span class="required">*</span></label>
+                            <textarea id="ticketText" placeholder="Describe the issue... e.g., 'My server keeps crashing every 2 hours with 500 errors'" rows="5"></textarea>
+                            <span class="char-count" id="charCount">0 characters</span>
+                        </div>
+                        <button class="btn-primary" id="classifyBtn" onclick="classifyTicket()">
+                            <i class="fas fa-bolt"></i>
+                            Classify Ticket
+                        </button>
+                    </div>
+
+                    <div class="result-card" id="resultCard" style="display: none;">
+                        <div class="card-header">
+                            <i class="fas fa-check-circle"></i>
+                            <h2>Classification Result</h2>
+                        </div>
+                        
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <label>Category</label>
+                                <div class="result-value" id="categoryResult">
+                                    <span class="tag" id="categoryTag">Technical</span>
+                                    <span class="confidence" id="categoryConfidence">95%</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <label>Priority</label>
+                                <div class="result-value" id="priorityResult">
+                                    <span class="tag priority-high" id="priorityTag">High</span>
+                                    <span class="confidence" id="priorityConfidence">88%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="probabilities">
+                            <h3>Category Probabilities</h3>
+                            <div class="prob-bars" id="categoryBars"></div>
+                            
+                            <h3>Priority Probabilities</h3>
+                            <div class="prob-bars" id="priorityBars"></div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn-secondary" onclick="clearResult()">
+                                <i class="fas fa-plus"></i>
+                                New Ticket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tickets Page -->
+            <section class="page" id="ticketsPage">
+                <div class="tickets-header">
+                    <h2>All Classified Tickets</h2>
+                    <div class="filters">
+                        <select id="filterCategory" onchange="filterTickets()">
+                            <option value="">All Categories</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Billing">Billing</option>
+                            <option value="Account">Account</option>
+                            <option value="Feature Request">Feature Request</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                        <select id="filterPriority" onchange="filterTickets()">
+                            <option value="">All Priorities</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tickets-table-container">
+                    <table class="tickets-table" id="ticketsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Text</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Confidence</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsBody">
+                            <tr class="empty-row">
+                                <td colspan="7">No tickets classified yet. Go to Classify to start.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics Page -->
+            <section class="page" id="analyticsPage">
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-ticket-alt"></i>
+                        <div class="stat-info">
+                            <h3 id="statTotal">0</h3>
+                            <p>Total Tickets</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-bullseye"></i>
+                        <div class="stat-info">
+                            <h3 id="statConfidence">0%</h3>
+                            <p>Avg Confidence</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <h3 id="statHigh">0</h3>
+                            <p>High Priority</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3 id="statResolved">0</h3>
+                            <p>Processed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Tickets by Category</h3>
+                        <div class="chart" id="categoryChart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Tickets by Priority</h3>
+                        <div class="chart" id="priorityChart"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Classifying ticket...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
